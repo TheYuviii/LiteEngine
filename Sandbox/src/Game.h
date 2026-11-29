@@ -13,5 +13,17 @@ private:
 	glm::vec2 m_Position;
 	glm::vec2 m_Size;
 	glm::vec4 m_Color;
+	glm::vec2 n_Position;
+	glm::vec2 n_Size;
+	glm::vec4 n_Color;
+	glm::vec2 n1_Position;
+	glm::vec2 n1_Size;
+	glm::vec4 n1_Color;
 	float m_Speed;
+	bool rspace;
+	bool bspace;
+	bool gspace;
+	int toggle0, toggleT, toggleY, toggleA, toggleD,toggleS,toggleW;
+	int Auto;
+	int L, U;
 };
