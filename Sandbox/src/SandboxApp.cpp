@@ -7,13 +7,14 @@
 #include "LiteEngine/Events/Event.h"
 #include "LiteEngine/Core/Log.h"
 #include "spdlog/fmt/ostr.h"
-//#include "Sandbox2D.h"
-#include "BreakoutLayer.h"
+#include "Sandbox2D.h"
+//#include "BreakoutLayer.h"
+#include"Game.h"
 // Force discrete GPU
-extern "C" {
-	__declspec(dllexport) unsigned long NvOptimusEnablement = 1;
-	__declspec(dllexport) int AmdPowerXpressRequestHighPerformance = 1;
-}
+//extern "C" {
+//	__declspec(dllexport) unsigned long NvOptimusEnablement = 1;
+//	__declspec(dllexport) int AmdPowerXpressRequestHighPerformance = 1;
+//}
 
 class ExampleLayer : public LiteEngine::Layer {
 public:
@@ -217,7 +218,7 @@ class Sandbox : public LiteEngine::Application {
 public:
 	Sandbox()
 	{
-		PushLayer(new BreakoutLayer(1280,720));
+		PushLayer(new Game());
 	}
 
 	~Sandbox() {}
