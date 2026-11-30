@@ -6,11 +6,14 @@ Game::Game()
 	m_Camera(0.0f, 1280.0f, 720.0f, 0.0f),
 	m_Position(1240.0f, 680.0f),
 	m_Size(80.0f, 80.0f),
-	m_Color(0.0f, 0.0f, 1.0f, 1.0f),
+	m_Color(0.0f, 0.0f, 1.0f, 0.5f),
 
 	n_Position(620.0f, 280.0f),
 	n_Size(80.0f, 80.0f),
 	n_Color(1.0f, 1.0f, 1.0f, 1.0f),
+	n2_Position(260.0f, 340.0f),
+	n2_Size(80.0f, 80.0f),
+	n2_Color(1.0f, 1.0f, 1.0f, 1.0f),
 	n1_Position(260.0f, 340.0f),
 	n1_Size(80.0f, 80.0f),
 	n1_Color(0.0f, 1.0f, 1.0f, 1.0f),
@@ -19,7 +22,7 @@ Game::Game()
 	bspace(false),
 	gspace(false),
 	toggle0(0), toggleT(0), toggleY(0), toggleA(0), toggleD(0),toggleW(0),toggleS(0),
-	  L(0), U(0),Auto(0)
+	L(0), U(0),Auto(0),fcount(0)
 {
 }
 
@@ -380,7 +383,45 @@ void Game::OnUpdate(LiteEngine::Timestep ts)
 	LiteEngine::RenderCommand::SetClearColor({ 0.1f, 0.1f, 0.12f, 1.0f });
 	LiteEngine::RenderCommand::Clear();
 
+	//m_Camera.SetProjection(m_Position.x-640.0f, m_Position.x + 640.0f, m_Position.y + 360.0f, m_Position.y - 360.0f);
+
+	n2_Size = m_Size;
+	n2_Color = { 1.0f,1.0f, 1.0f, m_Color.a * 0.6f };
+	
 	LiteEngine::Renderer2D::BeginScene(m_Camera);
+
+	LiteEngine::Renderer2D::BeginScene(m_Camera);
+	if ((LiteEngine::Input::IsKeyPressed(LE_KEY_D) ||(L==-1)) && (LiteEngine::Input::IsKeyPressed(LE_KEY_LEFT_SHIFT)))
+	{
+		n2_Size.x = m_Size.x * 0.5f;
+		n2_Position.x = m_Position.x - m_Size.x / 2 - n2_Size.x / 2;
+		n2_Position.y = m_Position.y;
+
+		LiteEngine::Renderer2D::DrawQuad(n2_Position, n2_Size, n2_Color);
+	}
+	if ((LiteEngine::Input::IsKeyPressed(LE_KEY_A) || (L==1)) && (LiteEngine::Input::IsKeyPressed(LE_KEY_LEFT_SHIFT)))
+	{
+		n2_Size.x = m_Size.x * 0.5f;
+		n2_Position.x = m_Position.x + m_Size.x / 2 + n2_Size.x / 2;
+		n2_Position.y = m_Position.y;
+		LiteEngine::Renderer2D::DrawQuad(n2_Position, n2_Size, n2_Color);
+	}
+	if ((LiteEngine::Input::IsKeyPressed(LE_KEY_W) || (U==1)) && (LiteEngine::Input::IsKeyPressed(LE_KEY_LEFT_SHIFT)))
+	{
+		n2_Size.y = m_Size.y * 0.5f;
+		n2_Size.x = m_Size.x;
+		n2_Position.y = m_Position.y + m_Size.y / 2 + n2_Size.y / 2;
+		n2_Position.x = m_Position.x;
+		LiteEngine::Renderer2D::DrawQuad(n2_Position, n2_Size, n2_Color);
+	}
+	if ((LiteEngine::Input::IsKeyPressed(LE_KEY_S) || (U==-1))&& (LiteEngine::Input::IsKeyPressed(LE_KEY_LEFT_SHIFT)))
+	{
+		n2_Size.y = m_Size.y * 0.5f;
+		n2_Size.x = m_Size.x;
+		n2_Position.y = m_Position.y - m_Size.y / 2 - n2_Size.y / 2;
+		n2_Position.x = m_Position.x;
+		LiteEngine::Renderer2D::DrawQuad(n2_Position, n2_Size, n2_Color);
+	}
 	LiteEngine::Renderer2D::DrawQuad(n1_Position, n1_Size, n1_Color);
 	LiteEngine::Renderer2D::DrawQuad(n_Position, n_Size, n_Color);
 	LiteEngine::Renderer2D::DrawQuad(m_Position, m_Size, m_Color);
