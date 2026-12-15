@@ -1,24 +1,39 @@
 #include "hzpch.h"
 #include "GameObject.h"
 
-GameObject::GameObject()
-    : Position(0.0f), Size(1.0f), Velocity(0.0f), Color(1.0f),
-    Rotation(0.0f), IsSolid(false), Destroyed(false), Sprite(nullptr) {
+GameObject::GameObject(glm::vec2 pos, glm::vec2 size, glm::vec4 color, int Auto,
+                       LiteEngine::Ref<LiteEngine::Texture2D> sprite)
+    : Position(pos), Size(size), Color(color), Auto(Auto), Sprite(sprite)
+{
 }
 
-GameObject::GameObject(glm::vec2 pos, glm::vec2 size,
-    LiteEngine::Ref<LiteEngine::Texture2D> sprite,
-    glm::vec3 color, glm::vec2 velocity)
-    : Position(pos), Size(size), Velocity(velocity), Color(color),
-    Rotation(0.0f), IsSolid(false), Destroyed(false), Sprite(sprite) {
+void GameObject::Update(float dt)
+{
+
+   
+        Position += Velocity  * dt;
+    
+   
+
+    float speed = glm::length(Velocity);
+    if (Auto == 1 && speed > 0.01f)
+    {
+        float newSpeed = std::max(0.0f, speed - 50.0f * dt);
+        Velocity = (Velocity / speed) * newSpeed;
+    }
+    else if (Auto == 1)
+    {
+        Velocity = { 0.0f, 0.0f };
+    }
 }
 
 void GameObject::Draw()
 {
-    LiteEngine::Renderer2D::DrawQuad(
-        { Position.x + Size.x / 2.0f, Position.y + Size.y / 2.0f, 0.0f },
-        { Size.x, Size.y },
-        Sprite,
-        glm::vec4(Color, 1.0f)
-    );
+    if (!Active)
+        return;
+
+    if (Sprite)
+        LiteEngine::Renderer2D::DrawQuad(Position, Size, Sprite);
+    else
+        LiteEngine::Renderer2D::DrawQuad(Position, Size, Color);
 }
