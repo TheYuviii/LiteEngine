@@ -12,13 +12,13 @@ void GameLayer::OnAttach()
 
 	// use any texture you want
 	LiteEngine::Ref<LiteEngine::Texture2D> Ball = LiteEngine::Texture2D::Create("assets/textures/ball.png");
-
+	LiteEngine::Ref<LiteEngine::Texture2D> block = LiteEngine::Texture2D::Create("assets/textures/block.png");
 	// inspect what Ref here is (also study about smart pointers in C++) 
 
 	// also see why we need to pass just this small file path and not preface it as "SandBox/assets/textures/ball.png", for this
 	// you can right click on Sandbox on the solution explorer -> properties -> debugging -> see the working directly already set to sandbox
 
-	m_Player = GameObject({ 100.0f, 360.0f }, { 70.0f, 70.0f }, { 0.2f, 0.8f, 1.0f, 1.0f }, 0);
+	m_Player = GameObject({ 100.0f, 360.0f }, { 70.0f, 70.0f }, { 0.2f, 0.8f, 1.0f, 1.0f }, 0,block);
 	m_Objects.push_back(GameObject({ 400.0f, 200.0f }, { 80.0f, 80.0f }, { 0.3f, 0.9f, 0.4f, 1.0f }, 1));
 	m_Objects.push_back(GameObject({ 600.0f, 400.0f }, { 80.0f, 80.0f }, { 1.0f, 0.9f, 0.4f, 1.0f }, 0));
 	m_Objects.push_back(GameObject({ 1280.0f, 360.0f }, { 0.0f, 720.0f }, { 1.0f, 0.9f, 0.4f, 1.0f }, 0));
@@ -39,44 +39,45 @@ void GameLayer::OnUpdate(LiteEngine::Timestep ts)
 
 
 
-
-	float speed = 400.0f;
-	m_Player.Velocity = { 0.0f, 0.0f };
-
-
-	if (LiteEngine::Input::IsKeyPressed(LE_KEY_A)) m_Player.Velocity.x -= speed;
-	if (LiteEngine::Input::IsKeyPressed(LE_KEY_D)) m_Player.Velocity.x += speed;
-	if (LiteEngine::Input::IsKeyPressed(LE_KEY_W)) m_Player.Velocity.y -= speed;
-	if (LiteEngine::Input::IsKeyPressed(LE_KEY_S)) m_Player.Velocity.y += speed;
-	if (LiteEngine::Input::IsKeyPressed(LE_KEY_LEFT_SHIFT))
-	{
-		m_Player.Velocity.x *= 2;
-		m_Player.Velocity.y *= 2;
-	}
-	Collision(&m_Player, m_Objects);
-	
-	std::vector<GameObject> x = { m_Player };
-	Collision(&ball,x) ;
-	x = { ball };
-	
-	Collision(&ball, m_Objects);
 	if (!Pause)
 	{
-		m_Player.Update(dt);
-		ball.Update(dt);
+		float speed = 400.0f;
+		m_Player.Velocity = { 0.0f, 0.0f };
 
-		for (auto& obj : m_Objects)
+
+		if (LiteEngine::Input::IsKeyPressed(LE_KEY_A)) m_Player.Velocity.x -= speed;
+		if (LiteEngine::Input::IsKeyPressed(LE_KEY_D)) m_Player.Velocity.x += speed;
+		if (LiteEngine::Input::IsKeyPressed(LE_KEY_W)) m_Player.Velocity.y -= speed;
+		if (LiteEngine::Input::IsKeyPressed(LE_KEY_S)) m_Player.Velocity.y += speed;
+		if (LiteEngine::Input::IsKeyPressed(LE_KEY_LEFT_SHIFT))
 		{
-			obj.Update(dt);
+			m_Player.Velocity.x *= 2;
+			m_Player.Velocity.y *= 2;
 		}
-		//m_Player.Position.x = std::clamp(m_Player.Position.x, m_Player.Size.x / 2, 1280.0f - m_Player.Size.x / 2);
-		//m_Player.Position.y = std::clamp(m_Player.Position.y, m_Player.Size.y / 2, 720.0f - m_Player.Size.y / 2);
-		//ball.Position.x = std::clamp(ball.Position.x, ball.Size.x / 2, 1280.0f - ball.Size.x / 2);
-		//ball.Position.y = std::clamp(ball.Position.y, ball.Size.y / 2, 720.0f - ball.Size.y / 2);
+		Collision(&m_Player, m_Objects);
+
+		std::vector<GameObject> x = { m_Player };
+		Collision(&ball, x);
+		x = { ball };
+
+		Collision(&ball, m_Objects);
+		if (!Pause)
+		{
+			m_Player.Update(dt);
+			ball.Update(dt);
+
+			for (auto& obj : m_Objects)
+			{
+				obj.Update(dt);
+			}
+			//m_Player.Position.x = std::clamp(m_Player.Position.x, m_Player.Size.x / 2, 1280.0f - m_Player.Size.x / 2);
+			//m_Player.Position.y = std::clamp(m_Player.Position.y, m_Player.Size.y / 2, 720.0f - m_Player.Size.y / 2);
+			//ball.Position.x = std::clamp(ball.Position.x, ball.Size.x / 2, 1280.0f - ball.Size.x / 2);
+			//ball.Position.y = std::clamp(ball.Position.y, ball.Size.y / 2, 720.0f - ball.Size.y / 2);
+		}
+
+
 	}
-
-
-
 	LiteEngine::Renderer2D::BeginScene(m_Camera);
 
 
@@ -110,14 +111,17 @@ void GameLayer::OnEvent(LiteEngine::Event& e)
 		}
 	}
 
-	if (e.GetEventType() == LiteEngine::EventType::MouseButtonPressed  && (!Pause) && (!(ball.Velocity.x)>0.2f))
+	if (e.GetEventType() == LiteEngine::EventType::MouseButtonPressed && (!Pause) && (!(ball.Velocity.x) > 0.2f))
 	{
 		auto& mouse = static_cast<LiteEngine::MouseButtonPressedEvent&>(e);
 		if (mouse.GetMouseButton() == LE_MOUSE_BUTTON_LEFT)
 		{
 			Drag = true;
 			Start = mousepos;
-			
+
+			if (abs(Start.x - ball.Position.x) > ball.Size.x)
+			Drag = false;
+
 		}
 	}
 
@@ -132,11 +136,11 @@ void GameLayer::OnEvent(LiteEngine::Event& e)
 		auto& button = static_cast<LiteEngine::MouseButtonReleasedEvent&>(e);
 		if (button.GetMouseButton() == LE_MOUSE_BUTTON_LEFT && Drag)
 		{
-			if(Drag)
+			if (Drag)
 			ball.Velocity = (Start - mousepos) * 4.0f;
 
 			Drag = false;
-			
+
 		}
 	}
 }
@@ -189,14 +193,14 @@ void GameLayer::Collision(GameObject* Obj, std::vector<GameObject>& m_Objects)
 						Obj->Velocity.y *= -0.8f;
 				}
 
-				if (abs(X.Velocity.x)>0.1f)
+				if (abs(X.Velocity.x) > 0.1f && X.Velocity.x * (Obj->Position.x - X.Position.x) > 0.0f)
 					Obj->Velocity.x = X.Velocity.x;
-				if ( abs(X.Velocity.y) >0.1f )
+				if (abs(X.Velocity.y) > 0.1f && X.Velocity.y * (Obj->Position.x - X.Position.x) < 0.0f)
 					Obj->Velocity.y = X.Velocity.y;
 
 			}
 
-			
+
 		}
 
 }
