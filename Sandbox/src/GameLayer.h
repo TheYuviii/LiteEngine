@@ -10,7 +10,7 @@ public:
 	virtual ~GameLayer() = default;
 
 	virtual void OnAttach() override;
-	virtual void OnDetach() override {}
+	
 
 	virtual void OnUpdate(LiteEngine::Timestep ts) override;
 	virtual void OnEvent(LiteEngine::Event& e) override;
