@@ -71,10 +71,10 @@ namespace LiteEngine {
 			{
 				e.SetHandled(true);
 			}
-			if (e.IsInCategory(EventCategoryKeyboard) && io.WantCaptureKeyboard)
-			{
-				e.SetHandled(true);
-			}
+			//if (e.IsInCategory(EventCategoryKeyboard) && io.WantCaptureKeyboard)
+			//{
+			//	e.SetHandled(true);
+			//}
 		}
 	}
 

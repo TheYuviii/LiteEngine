@@ -34,5 +34,15 @@ uniform sampler2D u_Textures[32];
 
 void main()
 {
-	color = texture(u_Textures[int(v_TexIndex)], v_TexCoord) * v_Color;
+    int index = int(v_TexIndex);
+
+    if (index == 0) color = texture(u_Textures[0], v_TexCoord) * v_Color;
+    else if (index == 1) color = texture(u_Textures[1], v_TexCoord) * v_Color;
+    else if (index == 2) color = texture(u_Textures[2], v_TexCoord) * v_Color;
+    else if (index == 3) color = texture(u_Textures[3], v_TexCoord) * v_Color;
+    else if (index == 4) color = texture(u_Textures[4], v_TexCoord) * v_Color;
+    else if (index == 5) color = texture(u_Textures[5], v_TexCoord) * v_Color;
+    else if (index == 6) color = texture(u_Textures[6], v_TexCoord) * v_Color;
+    else if (index == 7) color = texture(u_Textures[7], v_TexCoord) * v_Color;
+    else color = texture(u_Textures[0], v_TexCoord) * v_Color;
 }

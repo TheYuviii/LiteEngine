@@ -11,19 +11,24 @@ public:
 	void OnAttach() override;
 	void OnUpdate(LiteEngine::Timestep ts) override;
 	void OnEvent(LiteEngine::Event& e) override;
+	void GameLayer::Collision(GameObject* Obj, std::vector<GameObject>& m_Objects);
 
 private:
 	void LoadLevel(int level);
 	glm::vec2 ScreenToWorld(float mx, float my) const;
 	glm::vec2 ScreenToUI(float mx, float my) const;
 
+
 private:
 	// World camera (centered world units, +Y is UP) & fixed UI camera (1280x720 pixels, +Y is DOWN)
 	LiteEngine::OrthographicCameraController m_CameraController; // We use this camera for movement
 	LiteEngine::OrthographicCamera m_UICamera; // We use this camera for fixed screens(menu etc.)
-
+	GameObject m_Player,menu_head,menu_opt;
+	std::vector<GameObject> m_Objects;
+	LiteEngine::Ref<LiteEngine::Texture2D> mmenu, lmenu, pmenu, opmenu;
 	// while writing beginscene(&camera) pass cameras correspondingly
-
+	int level,prev_lvl = 0;
+	glm::vec2 mousepos = { 0.0f,0.0f };
 	float m_WindowWidth = 1280.0f;
 	float m_WindowHeight = 720.0f;
 
